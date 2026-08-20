@@ -18,3 +18,15 @@ async def scan_badge(user_id: str):
         "message": "Print request published to message queue.", 
         "current_status": attendees[user_id]
     }
+@app.post("/webhook/")
+async def webhook(payload: dict):
+   user_id = payload.get("user_id")
+   if not user_id or user_id not in attendees:
+        return {"error": "User not found or missing from payload"}
+   if payload.get("status") == "success":
+        attendees[user_id] = "checked_in"
+        return {"message": "Attendee checked in successfully.", "current_status": attendees[user_id]}
+   else:
+        attendees[user_id] = "not_checked_in"
+        return {"message": "Error: Badge printing failed. Attendee not checked in.", "current_status": attendees[user_id]}
+    

@@ -3,3 +3,6 @@ My initial recon involved researching HMAC and hashlib, understanding the basic 
 Blocker: Initial skeleton code threw a module import warning. Realized that Python imports are case-sensitive and changed import FastAPI to from fastapi import FastAPI.
 Day 4: The pivot came when I had created the skeleton webhook and I was researching and learning how FastAPI gets raw body so I can integrate.
 I stopped everything and adjusted my main.py file adding dictionaries from users to track individual state as stated on instructions. I faced some syntax errors when handling it but after sweat I maneuvered.
+I exposed webhook endpoint to receive call backs by creating a receiver route. Encountered an IndentationError on my webhook logic. Realized Python strict whitespace rules were violated because my second if/else block was offset by a single space. Fixed by manually realigning the code blocks to the proper tab level.
+I successfully tested the asynchronous loop via Swagger UI, noting any edge cases
+I'm continuing to learn and master webhook verification, how APIs communicate and Python syntax, in a week or so I would be in a better state.
